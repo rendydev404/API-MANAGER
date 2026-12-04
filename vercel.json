@@ -1,0 +1,36 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["iad1"],
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/proxy.rs": {
+      "maxDuration": 300
+    },
+    "api/admin.rs": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/v1/models",
+      "destination": "/api/proxy?endpoint=models"
+    },
+    {
+      "source": "/v1/messages/count_tokens",
+      "destination": "/api/proxy?endpoint=count_tokens"
+    },
+    {
+      "source": "/v1/messages",
+      "destination": "/api/proxy"
+    },
+    {
+      "source": "/api/admin/:route*",
+      "destination": "/api/admin?route=:route*"
+    },
+    {
+      "source": "/((?!api/|v1/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
