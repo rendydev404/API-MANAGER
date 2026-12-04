@@ -437,24 +437,43 @@ export const QuickGeneratorCard: React.FC<QuickGeneratorCardProps> = ({
           </div>
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-claude-border bg-claude-surface px-3.5 py-2.5">
-            <div className="flex items-center gap-2 overflow-x-auto font-mono text-xs text-claude-muted">
+            <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto font-mono text-xs text-claude-muted">
               <Terminal className="h-3.5 w-3.5 shrink-0 text-claude-clay" />
               <span className="truncate">
                 export ANTHROPIC_BASE_URL="{baseUrl}" ANTHROPIC_API_KEY="{generatedKey.plainKey}"
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() =>
-                copyText(
-                  `export ANTHROPIC_BASE_URL="${baseUrl}"\nexport ANTHROPIC_API_KEY="${generatedKey.plainKey}"`,
-                  'env'
-                )
-              }
-              className="shrink-0 text-xs font-semibold text-claude-clay hover:underline"
-            >
-              {copiedField === 'env' ? 'Tersalin!' : 'Copy Env Terminal'}
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  copyText(
+                    `Base URL: ${baseUrl}\nAPI Key: ${generatedKey.plainKey}\nLimit Kredit: ${formatUsd(generatedKey.budgetMicros)}`,
+                    'share'
+                  )
+                }
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-claude-clay px-3 py-1.5 text-xs font-semibold text-white hover:bg-claude-clayHover"
+              >
+                {copiedField === 'share' ? (
+                  <Check className="h-3.5 w-3.5" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" />
+                )}
+                {copiedField === 'share' ? 'Paket Tersalin!' : 'Copy Paket Siap Kirim'}
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  copyText(
+                    `export ANTHROPIC_BASE_URL="${baseUrl}"\nexport ANTHROPIC_API_KEY="${generatedKey.plainKey}"`,
+                    'env'
+                  )
+                }
+                className="shrink-0 rounded-lg border border-claude-border bg-claude-bg px-3 py-1.5 text-xs font-medium text-claude-ink hover:bg-claude-subtle"
+              >
+                {copiedField === 'env' ? 'Env Tersalin!' : 'Copy Env Terminal'}
+              </button>
+            </div>
           </div>
         </div>
       )}
