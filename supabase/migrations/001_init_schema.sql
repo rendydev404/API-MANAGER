@@ -145,6 +145,13 @@ ALTER TABLE public.virtual_keys ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.model_pricing ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.usage_logs ENABLE ROW LEVEL SECURITY;
 
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT ALL ON TABLE public.master_keys TO service_role;
+GRANT ALL ON TABLE public.virtual_keys TO service_role;
+GRANT ALL ON TABLE public.model_pricing TO service_role;
+GRANT ALL ON TABLE public.usage_logs TO service_role;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO service_role;
+
 -- ----------------------------------------------------------------------------
 -- 6. ATOMIC RPC: AUTHORIZE PROXY KEY (Single-Roundtrip Lock & Fetch)
 -- ----------------------------------------------------------------------------

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Eye, EyeOff, KeyRound, Lock, ShieldCheck } from 'lucide-react';
+import { Eye, EyeOff, Lock, ShieldCheck } from 'lucide-react';
 import { api, setAdminToken } from '../../lib/api';
+import { BrandLogo } from '../ui/BrandLogo';
 
 interface AdminLoginScreenProps {
   onSuccess: () => void;
@@ -34,10 +35,8 @@ export const AdminLoginScreen: React.FC<AdminLoginScreenProps> = ({ onSuccess })
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-claude-bg px-4 py-12">
       <div className="w-full max-w-md rounded-2xl border border-claude-border bg-claude-surface p-8 shadow-claudeCard">
-        <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-claude-claySoft text-claude-clay">
-            <KeyRound className="h-5 w-5" />
-          </div>
+        <div className="mb-6 flex items-center gap-3.5">
+          <BrandLogo size="lg" />
           <div>
             <h1 className="font-serif text-2xl font-semibold tracking-tight text-claude-ink">
               Claude Budget Console

@@ -29,6 +29,7 @@ import { MasterKeyVault } from './components/dashboard/MasterKeyVault';
 import { UsageLogsPanel } from './components/dashboard/UsageLogsPanel';
 import { PricingConfigPanel } from './components/dashboard/PricingConfigPanel';
 import { QuickstartPanel } from './components/dashboard/QuickstartPanel';
+import { BrandLogo } from './components/ui/BrandLogo';
 import { useToast } from './components/ui/ToastProvider';
 
 const EMPTY_SUMMARY: DashboardSummary = {
@@ -209,9 +210,7 @@ export const App: React.FC = () => {
       {/* Desktop Claude Console Left Sidebar (lg+) */}
       <aside className="hidden w-64 shrink-0 flex-col border-r border-claude-border bg-claude-sidebar lg:flex">
         <div className="flex items-center gap-2.5 border-b border-claude-border px-5 py-4">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-claude-clay text-white">
-            <KeyRound className="h-4 w-4" />
-          </div>
+          <BrandLogo size="sm" />
           <div>
             <div className="font-serif text-base font-semibold leading-tight text-claude-ink">
               Claude Budget
@@ -281,8 +280,8 @@ export const App: React.FC = () => {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-claude-border bg-claude-bg/95 px-4 py-3 backdrop-blur-sm sm:px-6 sm:py-3.5">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-claude-clay text-white lg:hidden">
-              <KeyRound className="h-4 w-4" />
+            <div className="lg:hidden">
+              <BrandLogo size="sm" />
             </div>
             <div className="min-w-0">
               <h1 className="truncate font-serif text-lg font-semibold text-claude-ink sm:text-xl">
