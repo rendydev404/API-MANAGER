@@ -1,4 +1,0 @@
-# Scoped strictly to local Windows GNU target so Windows paths with spaces link cleanly,
-# without affecting Vercel's Linux production runtime.
-[target.x86_64-pc-windows-gnu]
-rustflags = ["-C", "link-self-contained=yes"]
